@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book List Manager</title>
+    <style>
+    body { font-family: Arial; padding: 15px; }
+    table { border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid ; padding: 7px 10px; }
+    th { background-color: blanchedalmond; }
+    input { margin: 4px; }
+  </style>
+</head>
+<body>
+    <div id="app"> 
+       
+    <h1>Book List</h1>
+        <!-- TABLE -->
+  <table>
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Year</th>
+            <th>Genre</th>
+      </tr>
+    </thead>
+        <tbody>
+        <tr v-for="book in bookList" :key="book.title">
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.year }}</td>
+            <td>{{ book.genre }}</td>
+        </tr>
+        </tbody>
+  </table>
+  <!--UPDATE DATA-->
+   <div>
+    <h3>Update Book Details</h3>
+    <p>Update the details of the books listed</p>
+     <form @submit.prevent="updateBookDetails"> 
+        <!--@submit.prevent prevents the default form submission and calls the updateBookDetails method instead--> 
+      <label>Book Title</label><br>
+      <input v-model="newBook.title" placeholder="The Great Gatsby" > <br> <!--v-model binds the input value to the form data in Vue-->
+
+      <label>Book Author</label><br>
+      <input v-model="newBook.author" placeholder="F. Scott Fitzgerald"> <br>
+
+      <label>Book Year</label><br>
+      <input v-model.number="newBook.year" placeholder="1925" type="number"> <br>
+
+      <label>Book Genre</label><br>
+      <input v-model="newBook.genre" placeholder="Tragedy"> <br>
+       <button>Submit Update</button>
+     </form>
+  </div>
+    <div>
+        <!--REMOVE DATA-->
+        <h3>Remove Book Details</h3>
+    <p>Remove book details from list</p>
+     <input v-model="removeTitle" placeholder="Title to remove">
+     <button @click="removeBook">Remove</button>
+    </div>
+    </div>
+</body>
+<script src="https://unpkg.com/vue@3.5.28/dist/vue.global.js"></script>
+<script> 
+    const { createApp } = Vue;
+    //BOOK DATA
+    createApp({
+        data() {
+            return {
+                bookList: [],
+                newBook: {
+                    title: "",
+                    author: "",
+                    year: "",
+                    genre: ""
+                },
+                removeTitle: "",
+                error: ""
+            }
+        },
+        // LOAD DATA: Fetch the separate JSON file when the app starts
+        mounted() {
+            fetch("ListOfBooks.json")
+                .then(res => res.json())
+                .then(data => {
+                this.bookList = data.bookList;
+                })
+                .catch(err => console.error(err));
+            },
+        //METHODS
+        methods: {     
+            updateBookDetails() {//get form data
+                let title  = this.newBook.title;
+                let author = this.newBook.author;
+                let year   = this.newBook.year;
+                let genre  = this.newBook.genre;
+              // validation if left empty 
+            if (this.newBook.title == "" || this.newBook.author == "" 
+            || this.newBook.year == "" || this.newBook.genre == "") {
+                alert("Fill in all fields!");
+                return;
+            }
+            // validation if year is not a number
+            if (isNaN(this.newBook.year)) {
+                alert("Year must be a number!");
+                return;
+            }
+
+            // find book by title
+            for (let book of this.bookList) {
+
+                if (book.title === this.newBook.title) {
+
+                    book.author = this.newBook.author;
+                    book.year = Number(this.newBook.year);
+                    book.genre = this.newBook.genre;
+
+                    alert("Book updated!");
+                    return;
+                }
+            }
+
+            alert("Book not found!");
+        },
+            removeBook() {
+                // Get the title to remove from the input field
+                let title = this.removeTitle;
+                // Validate that a title was entered
+                if (!title) {
+                    this.error = "Please enter a title to remove.";
+                    return;
+                }
+                let index = this.bookList.findIndex(a => a.title === title);
+                if (index !== -1) {
+                    this.bookList.splice(index, 1); // Remove book from list
+                    this.error = ""; // Clear error message
+                } else {
+                    this.error = "Book not found.";
+                }
+                this.removeTitle = ''; // Clear input field
+            }
+        }
+    }).mount('#app')
+</script>
+</html> 

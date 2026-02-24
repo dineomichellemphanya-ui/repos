@@ -1,0 +1,40 @@
+{
+  "bookList": [
+    {
+      "title": "The Lord of the Rings",
+      "author": "J.R.R. Tolkien",
+      "year": "1959",
+      "genre": "Fantasy"
+    },
+    {
+      "title": "Harry Potter and the Sorcerer's Stone",
+      "author": "J.K. Rowling",
+      "year": "1997",
+      "genre": "Fantasy"
+    },
+    {
+      "title": "Gone with the Wind",
+      "author": "Margaret Mitchell",
+      "year": "1936",
+      "genre": "Historical Fiction"
+    },
+    {
+      "title": "The Hunger Games",
+      "author": "Suzanne Collins",
+      "year": "2008",
+      "genre": "Dystopia"
+    },
+    {
+      "title": "The Godfather",
+      "author": "Mario Puzo",
+      "year": "1969",
+      "genre": "Crime"
+    },
+    {
+      "title": "The Help",
+      "author": "Kathryn Stockett",
+      "year": "2009",
+      "genre": "Historical Fiction"
+    }
+  ]
+}
